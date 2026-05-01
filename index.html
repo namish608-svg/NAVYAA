@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Navyaa 💗</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffd1dc, #ffe4e1, #fad0c4);
+    overflow: hidden;
+}
+
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+    color: white;
+    width: 85%;
+    max-width: 340px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+#typewriter {
+    min-height: 120px;
+    font-size: 1.1em;
+}
+
+button {
+    padding: 10px 18px;
+    margin: 6px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #ff6b81;
+    cursor: pointer;
+}
+
+#noBtn {
+    position: absolute;
+}
+
+.heart, .sparkle {
+    position: absolute;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,182,193,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    font-size: 1.5em;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Navyaa ❤️ Namish</h1>
+    <p id="typewriter"></p>
+
+    <p>Do you love me? 🥺</p>
+    <button onclick="yesClicked()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveButton()">No 😏</button>
+</div>
+
+<div class="popup" id="popup">
+    💗 I knew it 😭💞<br><br>
+    I love you soooo much Navyaa ❤️
+</div>
+
+<script>
+// TYPEWRITER WITH PAUSE EFFECT
+const lines = [
+    "Hey Navyaa 💗",
+    "",
+    "I was thinking about you...",
+    "",
+    "and I just had to say this 🥺",
+    "",
+    "I love you so much 🫶",
+    "You make everything feel better ✨",
+    "",
+    "And honestly...",
+    "",
+    "I'd choose you every single time 💞"
+];
+
+let line = 0;
+let char = 0;
+
+function type() {
+    if (line < lines.length) {
+        if (char < lines[line].length) {
+            document.getElementById("typewriter").innerHTML += lines[line][char];
+            char++;
+            setTimeout(type, 40);
+        } else {
+            document.getElementById("typewriter").innerHTML += "<br>";
+            line++;
+            char = 0;
+            setTimeout(type, 500); // pause between lines
+        }
+    }
+}
+type();
+
+// YES CLICK
+function yesClicked() {
+    document.getElementById("popup").style.display = "flex";
+}
+
+// NO BUTTON ESCAPE 😏
+function moveButton() {
+    const btn = document.getElementById("noBtn");
+    btn.style.top = Math.random() * 80 + "vh";
+    btn.style.left = Math.random() * 80 + "vw";
+}
+
+// HEARTS + SPARKLES
+function createHeart() {
+    const el = document.createElement("div");
+    el.className = Math.random() > 0.5 ? "heart" : "sparkle";
+    el.innerHTML = Math.random() > 0.5 ? "💖" : "✨";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (15 + Math.random() * 15) + "px";
+    el.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+}
+setInterval(createHeart, 250);
+</script>
+
+</body>
+</html>
